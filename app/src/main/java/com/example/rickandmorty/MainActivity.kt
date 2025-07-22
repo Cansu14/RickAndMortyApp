@@ -4,44 +4,42 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.getValue
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.runtime.collectAsState
+
+import com.example.rickandmorty.data.CharacterRepository
 import com.example.rickandmorty.ui.theme.RickAndMortyTheme
+import com.example.rickandmorty.viewmodel.RickAndMortyViewmodel
 
 class MainActivity : ComponentActivity() {
+    val repository = CharacterRepository()
+    val viewModel = RickAndMortyViewmodel(repository)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             RickAndMortyTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                CharacterListScreen(viewModel)
             }
         }
     }
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+fun CharacterListScreen(viewmodel: RickAndMortyViewmodel) {
+    val characters by viewmodel.characters.collectAsState()
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    RickAndMortyTheme {
-        Greeting("Android")
+    if (characters.isEmpty()) {
+        Text(text = "Loading...")
+    } else {
+        LazyColumn {
+            items(characters) { character ->
+                Text(text = character.name)
+            }
+        }
     }
 }
