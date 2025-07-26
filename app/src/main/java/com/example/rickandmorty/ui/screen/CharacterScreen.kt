@@ -19,11 +19,15 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.rickandmorty.data.Character
+import com.example.rickandmorty.ui.theme.Dimens.CardContentPad
+import com.example.rickandmorty.ui.theme.Dimens.CardHeight
+import com.example.rickandmorty.ui.theme.Dimens.CardPad
+import com.example.rickandmorty.ui.theme.Dimens.LabelFontSize
+import com.example.rickandmorty.ui.theme.Dimens.LazyColumnPad
+import com.example.rickandmorty.ui.theme.LightGreen
+import com.example.rickandmorty.ui.theme.SoftYellow
 import com.example.rickandmorty.viewmodel.RickAndMortyViewmodel
 
 @Composable
@@ -31,8 +35,8 @@ fun CharacterScreen(viewmodel: RickAndMortyViewmodel) {
     val characters by viewmodel.characters.collectAsState()
     LazyColumn(
         modifier = Modifier
-            .background(Color(0xFFebfcec))
-            .padding(bottom = 32.dp, top = 32.dp)
+            .background(LightGreen)
+            .padding(bottom = LazyColumnPad, top = LazyColumnPad)
             .fillMaxSize(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
@@ -48,14 +52,14 @@ fun CharacterScreen(viewmodel: RickAndMortyViewmodel) {
 fun CharacterCard(character: Character) {
     Card(
         modifier = Modifier
-            .padding(16.dp)
+            .padding(CardPad)
             .fillMaxSize()
     ) {
         Row(
             modifier = Modifier
-                .background(Color(0xFFfffca6))
+                .background(SoftYellow)
                 .fillMaxWidth()
-                .height(220.dp)
+                .height(CardHeight)
         ) {
             AsyncImage(
                 model = character.image,
@@ -66,7 +70,7 @@ fun CharacterCard(character: Character) {
             Column(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .padding(start = 4.dp),
+                    .padding(CardContentPad),
                 verticalArrangement = Arrangement.Center
             ) {
                 val characterInfo = listOf(
@@ -76,7 +80,7 @@ fun CharacterCard(character: Character) {
                     "İd" to character.id.toString()
                 )
                 characterInfo.forEach { (label, value) ->
-                    Text(text = label, Modifier.alpha(0.5f), fontSize = 16.sp)
+                    Text(text = label, Modifier.alpha(0.5f), fontSize = LabelFontSize)
                     Text(text = value)
                 }
             }
