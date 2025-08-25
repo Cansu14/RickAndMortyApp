@@ -1,7 +1,9 @@
 package com.example.rickandmorty.data
 
-class CharacterRepository {
-    suspend fun getCharacters() : CharacterResponse{
-        return RetrofitInstance.api.getCharacters()
-    }
+import javax.inject.Inject
+
+class CharacterRepository @Inject constructor(
+    private val apiService : RickAndMortyApi
+){
+    suspend fun getCharacters() = apiService.getCharacters()
 }
