@@ -25,3 +25,4 @@ object NetworkModule {
     fun provideApiService (retrofit: Retrofit) : RickAndMortyApi =
         retrofit.create(RickAndMortyApi::class.java)
 }
+

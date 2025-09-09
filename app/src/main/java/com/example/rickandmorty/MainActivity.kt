@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import com.example.rickandmorty.ui.screen.CharacterScreen
+import com.example.rickandmorty.navigation.NavGraph
 import com.example.rickandmorty.ui.theme.RickAndMortyTheme
 import com.example.rickandmorty.viewmodel.RickAndMortyViewmodel
 import dagger.hilt.android.AndroidEntryPoint
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RickAndMortyTheme {
-                CharacterScreen(viewModel)
+                NavGraph(viewModel)
             }
         }
     }

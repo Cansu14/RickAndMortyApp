@@ -7,7 +7,14 @@ data class CharacterResponse(
 data class Character(
     val id: Int,
     val name: String,
-    val status : String,
+    val status: String,
+    val species: String?,
+    val type: String,
     val gender: String,
-    val image: String
+    val image: String,
+    val location: Location
+)
+
+data class Location(
+    val name: String
 )

@@ -18,6 +18,9 @@ class RickAndMortyViewmodel @Inject constructor(
     private val _characters = MutableStateFlow<List<Character>>(emptyList())
     val characters: StateFlow<List<Character>> = _characters
 
+    private val _character = MutableStateFlow<Character?>(null)
+    val character : StateFlow<Character?> = _character
+
     init {
         fetchCharacters()
     }
@@ -25,12 +28,22 @@ class RickAndMortyViewmodel @Inject constructor(
     fun fetchCharacters(){
         viewModelScope.launch {
             try {
-                val response=repository.getCharacters()
-                _characters.value=response.results
-                Log.d("CharacterViewModel","FETCHED")
+                _characters.value=repository.getCharacters().results
+                Log.d("CharacterList","FETCHED")
             } catch (e: Exception){
-                Log.e("CharacterViewModel","ERROR")
+                Log.e("CharacterList","ERROR")
             }
         }
     }
+
+    fun fetchCharacter(id: Int){
+        viewModelScope.launch {
+            try {
+                _character.value=repository.getCharacterDetail(id)
+            }catch (e: Exception){
+                Log.e("Details","ERROR")
+            }
+        }
+    }
+
 }

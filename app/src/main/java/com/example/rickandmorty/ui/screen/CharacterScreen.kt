@@ -1,6 +1,7 @@
 package com.example.rickandmorty.ui.screen
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,7 +32,7 @@ import com.example.rickandmorty.ui.theme.SoftYellow
 import com.example.rickandmorty.viewmodel.RickAndMortyViewmodel
 
 @Composable
-fun CharacterScreen(viewmodel: RickAndMortyViewmodel) {
+fun CharacterScreen(viewmodel: RickAndMortyViewmodel,onClick:(Int)-> Unit){
     val characters by viewmodel.characters.collectAsState()
     LazyColumn(
         modifier = Modifier
@@ -42,18 +43,19 @@ fun CharacterScreen(viewmodel: RickAndMortyViewmodel) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         items(characters) { character ->
-            CharacterCard(character)
+            CharacterCard(character,onClick)
         }
     }
 }
 
 
 @Composable
-fun CharacterCard(character: Character) {
+fun CharacterCard(character: Character,onClick:(Int)-> Unit) {
     Card(
         modifier = Modifier
             .padding(CardPad)
             .fillMaxSize()
+            .clickable{onClick(character.id)}
     ) {
         Row(
             modifier = Modifier
@@ -77,7 +79,6 @@ fun CharacterCard(character: Character) {
                     "Name" to character.name,
                     "Gender" to character.gender,
                     "Status" to character.status,
-                    "İd" to character.id.toString()
                 )
                 characterInfo.forEach { (label, value) ->
                     Text(text = label, Modifier.alpha(0.5f), fontSize = LabelFontSize)
