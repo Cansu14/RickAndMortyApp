@@ -18,3 +18,8 @@ data class Character(
 data class Location(
     val name: String
 )
+
+data class Episode(
+    val id: Int,
+    val name: String
+)

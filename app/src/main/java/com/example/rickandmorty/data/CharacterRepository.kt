@@ -7,4 +7,5 @@ class CharacterRepository @Inject constructor(
 ) {
     suspend fun getCharacters() = apiService.getCharacters()
     suspend fun getCharacterDetail(id: Int) = apiService.getCharacterDetail(id)
+    suspend fun getCharacterEpisode(id: Int)=apiService.getCharacterEpisode(id)
 }

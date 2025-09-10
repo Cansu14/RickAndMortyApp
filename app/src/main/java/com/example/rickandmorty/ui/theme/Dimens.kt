@@ -5,8 +5,9 @@ import androidx.compose.ui.unit.sp
 
 object Dimens {
     val LazyColumnPad = 32.dp
-    val CardPad = 16.dp
+    val PaddingMid = 16.dp
     val CardHeight = 220.dp
     val CardContentPad = 4.dp
-    val LabelFontSize= 16.sp
+    val NameFontSize= 24.sp
+    val Clip=8.dp
 }

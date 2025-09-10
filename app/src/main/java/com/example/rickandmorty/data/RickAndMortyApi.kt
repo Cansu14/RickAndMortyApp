@@ -8,4 +8,6 @@ interface RickAndMortyApi {
     suspend fun getCharacters() : CharacterResponse
     @GET("character/{id}")
     suspend fun getCharacterDetail(@Path("id")id: Int) : Character
+    @GET("episode/{id}")
+    suspend fun getCharacterEpisode(@Path("id")id: Int) : Episode
 }

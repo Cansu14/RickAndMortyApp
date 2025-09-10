@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.rickandmorty.data.Character
 import com.example.rickandmorty.data.CharacterRepository
+import com.example.rickandmorty.data.Episode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,11 +22,14 @@ class RickAndMortyViewmodel @Inject constructor(
     private val _character = MutableStateFlow<Character?>(null)
     val character : StateFlow<Character?> = _character
 
+    private val _episode= MutableStateFlow<Episode?>(null)
+    val episode : StateFlow<Episode?> = _episode
+
     init {
-        fetchCharacters()
+        fetchAllCharacters()
     }
 
-    fun fetchCharacters(){
+    fun fetchAllCharacters(){
         viewModelScope.launch {
             try {
                 _characters.value=repository.getCharacters().results
@@ -39,6 +43,7 @@ class RickAndMortyViewmodel @Inject constructor(
     fun fetchCharacter(id: Int){
         viewModelScope.launch {
             try {
+                _episode.value=repository.getCharacterEpisode(id)
                 _character.value=repository.getCharacterDetail(id)
             }catch (e: Exception){
                 Log.e("Details","ERROR")

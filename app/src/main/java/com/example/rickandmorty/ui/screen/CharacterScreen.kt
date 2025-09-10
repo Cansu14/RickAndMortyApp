@@ -20,12 +20,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.text.font.FontFamily
 import coil.compose.AsyncImage
 import com.example.rickandmorty.data.Character
 import com.example.rickandmorty.ui.theme.Dimens.CardContentPad
 import com.example.rickandmorty.ui.theme.Dimens.CardHeight
-import com.example.rickandmorty.ui.theme.Dimens.CardPad
-import com.example.rickandmorty.ui.theme.Dimens.LabelFontSize
+import com.example.rickandmorty.ui.theme.Dimens.PaddingMid
 import com.example.rickandmorty.ui.theme.Dimens.LazyColumnPad
 import com.example.rickandmorty.ui.theme.LightGreen
 import com.example.rickandmorty.ui.theme.SoftYellow
@@ -53,7 +53,7 @@ fun CharacterScreen(viewmodel: RickAndMortyViewmodel,onClick:(Int)-> Unit){
 fun CharacterCard(character: Character,onClick:(Int)-> Unit) {
     Card(
         modifier = Modifier
-            .padding(CardPad)
+            .padding(PaddingMid)
             .fillMaxSize()
             .clickable{onClick(character.id)}
     ) {
@@ -78,11 +78,11 @@ fun CharacterCard(character: Character,onClick:(Int)-> Unit) {
                 val characterInfo = listOf(
                     "Name" to character.name,
                     "Gender" to character.gender,
-                    "Status" to character.status,
+                    "Status" to character.status
                 )
                 characterInfo.forEach { (label, value) ->
-                    Text(text = label, Modifier.alpha(0.5f), fontSize = LabelFontSize)
-                    Text(text = value)
+                    Text(text = label, Modifier.alpha(0.5f),fontFamily = FontFamily.Monospace)
+                    Text(text = value, fontFamily = FontFamily.Monospace)
                 }
             }
         }
