@@ -13,26 +13,63 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import com.example.rickandmorty.viewmodel.RickAndMortyViewmodel
+import com.example.rickandmorty.viewmodel.CharacterListViewmodel
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
 import coil.compose.AsyncImage
+import com.example.rickandmorty.data.remote.model.Character
+import com.example.rickandmorty.data.remote.model.Episode
 import com.example.rickandmorty.ui.theme.Dimens.CardContentPad
 import com.example.rickandmorty.ui.theme.Dimens.Clip
 import com.example.rickandmorty.ui.theme.Dimens.NameFontSize
 import com.example.rickandmorty.ui.theme.Dimens.PaddingMid
 import com.example.rickandmorty.ui.theme.LightGreen
 import com.example.rickandmorty.ui.theme.SoftYellow
+import com.example.rickandmorty.viewmodel.CharacterDetailViewmodel
 
 
 @Composable
-fun DetailScreen(viewmodel: RickAndMortyViewmodel) {
-    val character by viewmodel.character.collectAsState()
-    val episode by viewmodel.episode.collectAsState()
+fun DetailScreen(viewmodel: CharacterDetailViewmodel) {
+    val state by viewmodel.uiState.collectAsState()
 
+    when {
+        state.isLoading -> {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(text = "Loading...")
+            }
+        }
+
+        state.error != null -> {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(text = "Error : ${state.error}")
+            }
+        }
+
+        else -> {
+            val data = state.data
+            if (data != null) {
+                val (character, episode) = data
+                DetailUi(character, episode)
+            } else {
+                Text("Still loading...")
+            }
+        }
+    }
+}
+
+@Composable
+fun DetailUi(character: Character, episode: Episode) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -44,7 +81,9 @@ fun DetailScreen(viewmodel: RickAndMortyViewmodel) {
         Text(
             text = " ${character?.name} ",
             fontFamily = FontFamily.Monospace, fontSize = NameFontSize,
-            modifier = Modifier.clip(RoundedCornerShape(Clip)).background(SoftYellow)
+            modifier = Modifier
+                .clip(RoundedCornerShape(Clip))
+                .background(SoftYellow)
         )
 
         AsyncImage(

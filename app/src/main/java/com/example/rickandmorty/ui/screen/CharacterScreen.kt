@@ -22,40 +22,65 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontFamily
 import coil.compose.AsyncImage
-import com.example.rickandmorty.data.Character
+import com.example.rickandmorty.data.remote.model.Character
 import com.example.rickandmorty.ui.theme.Dimens.CardContentPad
 import com.example.rickandmorty.ui.theme.Dimens.CardHeight
 import com.example.rickandmorty.ui.theme.Dimens.PaddingMid
 import com.example.rickandmorty.ui.theme.Dimens.LazyColumnPad
 import com.example.rickandmorty.ui.theme.LightGreen
 import com.example.rickandmorty.ui.theme.SoftYellow
-import com.example.rickandmorty.viewmodel.RickAndMortyViewmodel
+import com.example.rickandmorty.viewmodel.CharacterListViewmodel
 
 @Composable
-fun CharacterScreen(viewmodel: RickAndMortyViewmodel,onClick:(Int)-> Unit){
-    val characters by viewmodel.characters.collectAsState()
-    LazyColumn(
-        modifier = Modifier
-            .background(LightGreen)
-            .padding(bottom = LazyColumnPad, top = LazyColumnPad)
-            .fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        items(characters) { character ->
-            CharacterCard(character,onClick)
+fun CharacterScreen(viewmodel: CharacterListViewmodel, onClick: (Int) -> Unit) {
+    val state by viewmodel.uiState.collectAsState()
+    when {
+        state.isLoading -> {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(text = "Loading...")
+            }
+        }
+
+        state.error != null -> {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(text = "Error : ${state.error}")
+            }
+        }
+
+        else -> {
+            LazyColumn(
+                modifier = Modifier
+                    .background(LightGreen)
+                    .padding(bottom = LazyColumnPad, top = LazyColumnPad)
+                    .fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                items(state.data ?: emptyList()) { character ->
+                    CharacterCard(character, onClick)
+                }
+            }
         }
     }
+
 }
 
 
 @Composable
-fun CharacterCard(character: Character,onClick:(Int)-> Unit) {
+fun CharacterCard(character: Character, onClick: (Int) -> Unit) {
     Card(
         modifier = Modifier
             .padding(PaddingMid)
             .fillMaxSize()
-            .clickable{onClick(character.id)}
+            .clickable { onClick(character.id) }
     ) {
         Row(
             modifier = Modifier
@@ -81,7 +106,7 @@ fun CharacterCard(character: Character,onClick:(Int)-> Unit) {
                     "Status" to character.status
                 )
                 characterInfo.forEach { (label, value) ->
-                    Text(text = label, Modifier.alpha(0.5f),fontFamily = FontFamily.Monospace)
+                    Text(text = label, Modifier.alpha(0.5f), fontFamily = FontFamily.Monospace)
                     Text(text = value, fontFamily = FontFamily.Monospace)
                 }
             }

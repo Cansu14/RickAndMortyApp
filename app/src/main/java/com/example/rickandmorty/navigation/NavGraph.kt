@@ -10,10 +10,11 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.rickandmorty.ui.screen.CharacterScreen
 import com.example.rickandmorty.ui.screen.DetailScreen
-import com.example.rickandmorty.viewmodel.RickAndMortyViewmodel
+import com.example.rickandmorty.viewmodel.CharacterDetailViewmodel
+import com.example.rickandmorty.viewmodel.CharacterListViewmodel
 
 @Composable
-fun NavGraph(viewmodel: RickAndMortyViewmodel = hiltViewModel()) {
+fun NavGraph() {
     val navController = rememberNavController()
 
     NavHost(
@@ -21,22 +22,23 @@ fun NavGraph(viewmodel: RickAndMortyViewmodel = hiltViewModel()) {
         startDestination = ("character_list")
     ) {
         composable("character_list") {
+            val listViewModel: CharacterListViewmodel = hiltViewModel()
             CharacterScreen(
-                viewmodel,
+                viewmodel = listViewModel,
                 onClick = { id -> navController.navigate("detail/$id") }
             )
         }
         composable(
             route = "detail/{id}",
             arguments = listOf(navArgument("id") { type = NavType.IntType })
-        ) {
-            backStackEntry ->
-            val id=backStackEntry.arguments?.getInt("id") ?: 1
+        ) { backStackEntry ->
+            val id = backStackEntry.arguments?.getInt("id") ?: 1
+            val detailViewModel: CharacterDetailViewmodel = hiltViewModel()
 
             LaunchedEffect(id) {
-                viewmodel.fetchCharacter(id)
+                detailViewModel.fetchCharacter(id)
             }
-            DetailScreen(viewmodel)
+            DetailScreen(viewmodel = detailViewModel)
         }
     }
 }
