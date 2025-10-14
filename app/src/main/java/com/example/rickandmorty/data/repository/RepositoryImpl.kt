@@ -12,8 +12,8 @@ class RepositoryImpl(
         return apiService.getCharacterDetail(id)
     }
 
-    override suspend fun getCharacters(): CharacterResponse {
-        return apiService.getCharacters()
+    override suspend fun getCharacters(page: Int): CharacterResponse {
+        return apiService.getCharacters(page)
     }
 
     override suspend fun getCharacterEpisode(id: Int): Episode {

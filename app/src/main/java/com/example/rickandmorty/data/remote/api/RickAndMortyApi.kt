@@ -8,7 +8,9 @@ import retrofit2.http.Path
 
 interface RickAndMortyApi {
     @GET("character")
-    suspend fun getCharacters(): CharacterResponse
+    suspend fun getCharacters(
+        @retrofit2.http.Query("page") page: Int = 1,
+    ): CharacterResponse
 
     @GET("character/{id}")
     suspend fun getCharacterDetail(@Path("id") id: Int): Character

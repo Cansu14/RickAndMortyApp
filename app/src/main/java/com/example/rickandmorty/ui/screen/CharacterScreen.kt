@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.*
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +20,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontFamily
+import androidx.paging.LoadState
+import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.collectAsLazyPagingItems
 import coil.compose.AsyncImage
 import com.example.rickandmorty.data.remote.model.Character
 import com.example.rickandmorty.ui.theme.Dimens.CardContentPad
@@ -34,8 +36,10 @@ import com.example.rickandmorty.viewmodel.CharacterListViewmodel
 @Composable
 fun CharacterScreen(viewmodel: CharacterListViewmodel, onClick: (Int) -> Unit) {
     val state by viewmodel.uiState.collectAsState()
+    val lazyPagingItems: LazyPagingItems<Character>? = state.data?.collectAsLazyPagingItems()
+
     when {
-        state.isLoading -> {
+        lazyPagingItems == null -> {
             Column(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.Center,
@@ -45,7 +49,7 @@ fun CharacterScreen(viewmodel: CharacterListViewmodel, onClick: (Int) -> Unit) {
             }
         }
 
-        state.error != null -> {
+        lazyPagingItems.loadState.refresh is LoadState.Error -> {
             Column(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.Center,
@@ -64,13 +68,13 @@ fun CharacterScreen(viewmodel: CharacterListViewmodel, onClick: (Int) -> Unit) {
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                items(state.data ?: emptyList()) { character ->
-                    CharacterCard(character, onClick)
+                items(lazyPagingItems.itemCount) { index ->
+                    val character = lazyPagingItems[index]
+                    character?.let { CharacterCard(it, onClick) }
                 }
             }
         }
     }
-
 }
 
 
@@ -80,8 +84,7 @@ fun CharacterCard(character: Character, onClick: (Int) -> Unit) {
         modifier = Modifier
             .padding(PaddingMid)
             .fillMaxSize()
-            .clickable { onClick(character.id) }
-    ) {
+            .clickable { onClick(character.id) }) {
         Row(
             modifier = Modifier
                 .background(SoftYellow)
