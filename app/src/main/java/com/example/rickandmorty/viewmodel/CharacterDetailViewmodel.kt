@@ -24,19 +24,14 @@ class CharacterDetailViewmodel @Inject constructor(
     val uiState: StateFlow<UiState<Pair<Character, Episode>>> = _uiState
 
     fun fetchCharacter(id: Int) {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch {
             _uiState.value = UiState(isLoading = true)
             try {
                 val episode = repository.getCharacterEpisode(id)
                 val character = repository.getCharacterDetail(id)
-                withContext(Dispatchers.Main) {
-                    _uiState.value = UiState(data = character to episode)
-                }
+                _uiState.value = UiState(data = character to episode)
             } catch (e: Exception) {
-                withContext(Dispatchers.Main) {
-                    _uiState.value = UiState(error = e.message)
-                }
-                Log.e("Details", "ERROR")
+                _uiState.value = UiState(error = e.message)
             }
         }
     }

@@ -32,7 +32,7 @@ class CharacterListViewmodel @Inject constructor(
     }
 
     fun fetchAllCharacters() {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch {
             _uiState.value = UiState(isLoading = true)
             try {
                 val pagingFlow: Flow<PagingData<Character>> = Pager(
@@ -44,20 +44,17 @@ class CharacterListViewmodel @Inject constructor(
                 ).flow
                     .cachedIn(viewModelScope)
 
-                withContext(Dispatchers.Main) {
-                    _uiState.value = UiState(
-                        data = pagingFlow,
-                        isLoading = false
-                    )
-                }
-                Log.d("CharacterList", "FETCHED")
+                _uiState.value = UiState(
+                    data = pagingFlow,
+                    isLoading = false
+                )
+
             } catch (e: Exception) {
-                withContext(Dispatchers.Main) {
-                    _uiState.value = UiState(
-                        error = e.message
-                    )
-                }
-                Log.e("CharacterList", "ERROR")
+
+                _uiState.value = UiState(
+                    error = e.message
+                )
+
             }
         }
     }
